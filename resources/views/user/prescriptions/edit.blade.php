@@ -345,47 +345,6 @@
                     </div>
 
 
-                    {{-- Status --}}
-                    <div>
-
-                        <label for="status"
-                               class="mb-2 block text-sm font-semibold text-slate-700">
-
-                            {{ __("custom.Status") }}
-
-                            <span class="text-red-500">*</span>
-
-                        </label>
-
-                        <select
-                            id="status"
-                            name="status"
-                            class="w-full rounded-lg border border-slate-300
-                                   bg-white px-4 py-3 text-sm text-slate-900
-                                   outline-none transition
-                                   focus:border-[#146356]
-                                   focus:ring-4 focus:ring-indigo-100">
-
-                            @foreach ([
-                                'pending' => 'Pending',
-                                'partially_dispensed' => 'Partially Dispensed',
-                                'fully_dispensed' => 'Fully Dispensed',
-                                'cancelled' => 'Cancelled'
-                            ] as $value => $label)
-
-                                <option
-                                    value="{{ $value }}"
-                                    {{ old('status', $prescription->status) === $value ? 'selected' : '' }}>
-
-                                    {{ __("custom." . $label) }}
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
 
                 </div>
 
@@ -463,7 +422,6 @@
                                     'frequency' => $item->frequency,
                                     'duration_value' => $item->duration_value,
                                     'duration_unit' => $item->duration_unit,
-                                    'prescribed_quantity' => $item->prescribed_quantity,
                                     'is_chronic' => $item->is_chronic,
                                     'refill_enabled' => $item->refill_enabled,
                                     'refill_cycle_days' => $item->refill_cycle_days,
@@ -576,32 +534,6 @@
                                 </div>
 
 
-                                {{-- Quantity --}}
-                                <div>
-
-                                    <label class="mb-2 block text-sm font-semibold text-slate-700">
-
-                                        {{ __("custom.Prescribed Quantity") }}
-
-                                        <span class="text-red-500">*</span>
-
-                                    </label>
-
-                                    <input
-                                        type="number"
-                                        step="0.01"
-                                        min="0"
-                                        name="items[{{ $index }}][prescribed_quantity]"
-                                        value="{{ $item['prescribed_quantity'] }}"
-                                        placeholder="{{ __("custom.Enter quantity") }}"
-                                        class="w-full rounded-lg border border-slate-300
-                                               bg-white px-4 py-3 text-sm text-slate-900
-                                               outline-none transition
-                                               placeholder:text-slate-400
-                                               focus:border-[#146356]
-                                               focus:ring-4 focus:ring-indigo-100">
-
-                                </div>
 
 
                                 {{-- Dosage --}}
@@ -1041,31 +973,6 @@ $(document).ready(function () {
                 </div>
 
 
-                {{-- Quantity --}}
-                <div>
-
-                    <label class="mb-2 block text-sm font-semibold text-slate-700">
-
-                        {{ __("custom.Prescribed Quantity") }}
-
-                        <span class="text-red-500">*</span>
-
-                    </label>
-
-                    <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        name="items[${index}][prescribed_quantity]"
-                        placeholder="{{ __("custom.Enter quantity") }}"
-                        class="w-full rounded-lg border border-slate-300
-                               bg-white px-4 py-3 text-sm text-slate-900
-                               outline-none transition
-                               placeholder:text-slate-400
-                               focus:border-[#146356]
-                               focus:ring-4 focus:ring-indigo-100">
-
-                </div>
 
 
                 {{-- Dosage --}}

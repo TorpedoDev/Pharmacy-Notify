@@ -9,7 +9,7 @@ use Override;
 
 class Plan extends Model
 {
-    protected $fillable = ['name' , 'price' , 'allowed_users' , 'allowed_customers' , 'period_value' , 'period_type' , 'is_active' , 'features' , 'is_popular'];
+    protected $fillable = ['name' , 'price' , 'allowed_users' , 'allowed_customers' , 'period_value' , 'period_type' , 'is_active' , 'features' , 'is_popular' , 'monthly_messages'];
 
     #[Override]
     protected function casts()

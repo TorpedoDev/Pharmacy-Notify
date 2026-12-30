@@ -29,6 +29,7 @@ class PlanRequest extends FormRequest
              'price' => ["required" , "numeric" , "min:0"],
              'allowed_users' => ["required" , "numeric" , "min:0"],
              'allowed_customers' => ["required" , "numeric" , "min:0"],
+             'monthly_messages' => ["nullable" , "integer" , "min:0"],
              'period_value' => ["required" , "numeric"],
              'period_type'=> ["required" , Rule::enum(PeriodTypes::class)],
              'features' => ["nullable" , "string"],
@@ -46,6 +47,9 @@ class PlanRequest extends FormRequest
             "name.string" => __("custom.Please Enter Valid Plan Name"),
             "name.max" => __("custom.Plan Name Must Not Exceed 200 Charachters"),
             "name.unique" => __("custom.This plan name is already in use"),
+
+            "monthly_messages.integer" => __("custom.Monthly messages must be a whole number"),
+            "monthly_messages.min" => __("custom.Monthly messages must be a whole number"),
 
             "price.required" => __("custom.Please Enter Plan Price"),
             "price.numeric" => __("custom.Please Enter Valid Plan Price"),

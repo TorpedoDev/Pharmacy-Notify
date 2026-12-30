@@ -53,6 +53,8 @@
    
     <div class="px-6 lg:px-10 py-8 max-w-[1400px]">
 
+       @include('user.layout.partials.subscription-banner')
+
        @yield('content')
      
     </div>

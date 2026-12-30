@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class PrescriptionItem extends Model
 {
-    protected $fillable = ["prescription_id" , "medication_id" , "dosage" , "frequency" , "duration_value" , "duration_unit" , "prescribed_quantity" , "is_chronic" , "refill_enabled" , "refill_cycle_days"];
+    protected $fillable = ["prescription_id" , "medication_id" , "dosage" , "frequency" , "duration_value" , "duration_unit" , "is_chronic" , "refill_enabled" , "refill_cycle_days"];
 
     // public function prescription()
     // {
@@ -26,11 +26,6 @@ class PrescriptionItem extends Model
     public function medication()
     {
         return $this->belongsTo(Medication::class);
-    }
-
-    public function dispensations()
-    {
-        return $this->hasMany(DispensationItem::class);
     }
 
     public function patientTreatment()

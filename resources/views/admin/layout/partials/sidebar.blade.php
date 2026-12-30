@@ -23,6 +23,21 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><line x1="8.5" y1="9" x2="15.5" y2="9" stroke="currentColor" stroke-width="1.7"/><line x1="8.5" y1="13" x2="15.5" y2="13" stroke="currentColor" stroke-width="1.7"/><line x1="8.5" y1="17" x2="12.5" y2="17" stroke="currentColor" stroke-width="1.7"/></svg>
         {{ __("custom.Plans") }}
       </a>
+      <a href="{{ route("admin.backups.index") }}" class="nav-item {{ request()->is('admin/backups*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.7"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="currentColor" stroke-width="1.7"/></svg>
+        {{ __("custom.Backups") }}
+      </a>
+      <a href="{{ route("admin.settings.payment") }}" class="nav-item {{ request()->is('admin/settings*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg>
+        {{ __("custom.Payment settings") }}
+      </a>
+      <a href="{{ route("admin.message-packs.index") }}" class="nav-item {{ request()->is('admin/message-packs*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4V5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        {{ __("custom.Message packs") }}
+      </a>
       <a href="{{ route("admin.tenants.index") }}" class="nav-item {{ request()->is('admin/tenants*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
         <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5-9 5-9-5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 8v8l9 5 9-5V8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -34,6 +49,30 @@
         {{ __("custom.Subscriptions") }}
       </a>
       
+      <a href="{{ route("admin.payments.index") }}" class="nav-item {{ request()->is('admin/payments*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.7"/><line x1="3" y1="10.5" x2="21" y2="10.5" stroke="currentColor" stroke-width="1.7"/><line x1="7" y1="15" x2="11" y2="15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        {{ __("custom.Subscription Payments") }}
+      </a>
+
+      <a href="{{ route("admin.medications.index") }}" class="nav-item {{ request()->is('admin/medications*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-40 12 12)" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 9.5l5 5" stroke="currentColor" stroke-width="1.7"/></svg>
+        {{ __("custom.Shared Medications") }}
+      </a>
+
+      <a href="{{ route("admin.drug-prices.index") }}" class="nav-item {{ request()->is('admin/drug-prices*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M16 7.5c0-1.4-1.8-2.5-4-2.5s-4 1.1-4 2.5S9.8 10 12 10s4 1.1 4 2.5S14.2 15 12 15s-4-1.1-4-2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        {{ __("custom.Drug Prices") }}
+      </a>
+
+      <a href="{{ route("admin.marketplace-orders.index") }}" class="nav-item {{ request()->is('admin/marketplace-orders*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 9l1.5-5h15L21 9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" stroke="currentColor" stroke-width="1.7"/><path d="M5 12v8h14v-8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        {{ __("custom.Marketplace Orders") }}
+      </a>
+
       <a href="{{ route("admin.users.index") }}" class="nav-item {{ request()->is('admin/users*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
         <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.8-3.2 3-4.8 5.5-4.8s4.7 1.6 5.5 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="17.5" cy="9" r="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M15.8 14.6c1.9.3 3.3 1.7 3.9 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>

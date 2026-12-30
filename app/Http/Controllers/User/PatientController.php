@@ -55,6 +55,11 @@ class PatientController extends Controller
      */
     public function show(Patient $patient)
     {
+        if($patient->tenant_id != auth("web")->user()->tenant_id)
+        {
+            return redirect()->back()->with("error" , __("custom.This item isn't exist"));
+        }
+
         $patient->load([
         'prescriptions' => function ($query) {
             $query->latest('prescription_date');

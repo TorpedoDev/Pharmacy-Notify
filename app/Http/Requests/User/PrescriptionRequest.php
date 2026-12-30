@@ -86,12 +86,6 @@ class PrescriptionRequest extends FormRequest
                 'in:days,weeks,months',
             ],
 
-            'items.*.prescribed_quantity' => [
-                'required',
-                'numeric',
-                'min:0.01',
-            ],
-
             'items.*.is_chronic' => [
                 'nullable',
                 'boolean',
@@ -163,10 +157,6 @@ class PrescriptionRequest extends FormRequest
 
             'items.*.duration_unit.in' => __('The duration unit must be days, weeks, or months.'),
 
-            'items.*.prescribed_quantity.required' => __('Please enter the prescribed quantity.'),
-            'items.*.prescribed_quantity.numeric' => __('The prescribed quantity must be a number.'),
-            'items.*.prescribed_quantity.min' => __('The prescribed quantity must be greater than 0.'),
-
             'items.*.is_chronic.boolean' => __('The chronic medication value is invalid.'),
 
             'items.*.refill_enabled.boolean' => __('The refill enabled value is invalid.'),
@@ -190,7 +180,6 @@ class PrescriptionRequest extends FormRequest
             'items.*.frequency' => __('frequency'),
             'items.*.duration_value' => __('duration'),
             'items.*.duration_unit' => __('duration unit'),
-            'items.*.prescribed_quantity' => __('prescribed quantity'),
             'items.*.is_chronic' => __('chronic status'),
             'items.*.refill_enabled' => __('refill status'),
             'items.*.refill_cycle_days' => __('refill cycle'),

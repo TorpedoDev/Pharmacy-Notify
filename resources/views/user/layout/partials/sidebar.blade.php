@@ -57,6 +57,25 @@
 
         {{ __("custom.Missing Medications") }}
       </a>
+
+      {{-- Near-expiry marketplace --}}
+      <a href="{{ route("listings.index") }}" class="nav-item {{ request()->is('listings*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+        {{ __("custom.My Listings") }}
+      </a>
+
+      <a href="{{ route("marketplace.index") }}" class="nav-item {{ request()->is('marketplace', 'marketplace/*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 9l1.5-5h15L21 9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0" stroke="currentColor" stroke-width="1.7"/><path d="M5 12v8h14v-8" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        {{ __("custom.Marketplace") }}
+      </a>
+
+      <a href="{{ route("marketplace-orders.index") }}" class="nav-item {{ request()->is('marketplace-orders*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {{ __("custom.Marketplace Orders") }}
+      </a>
       
       <a href="{{ route("users.index") }}" class="nav-item {{ request()->is('users*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
         <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
@@ -71,6 +90,24 @@
       </a>
 
       <p class="px-3 text-[10px] uppercase tracking-[0.16em] text-[#F5F2E8]/35 mb-2 mt-6">{{ __("custom.Account") }}</p>
+      <a href="{{ route("drug-prices.index") }}" class="nav-item {{ request()->is('drug-prices*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M16 7.5c0-1.4-1.8-2.5-4-2.5s-4 1.1-4 2.5S9.8 10 12 10s4 1.1 4 2.5S14.2 15 12 15s-4-1.1-4-2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        {{ __("custom.Drug Prices") }}
+      </a>
+
+      <a href="{{ route("whatsapp-session.index") }}" class="nav-item {{ request()->is('whatsapp*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.2 19L4 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.5c.3 2.3 2.7 4.7 5 5l1.3-1.3-1.8-1-.8.7c-.8-.3-1.8-1.3-2.1-2.1l.7-.8-1-1.8L9 9.5z" fill="currentColor"/></svg>
+        {{ __("custom.WhatsApp") }}
+      </a>
+
+      <a href="{{ route("billing.index") }}" class="nav-item {{ request()->is('billing*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
+        <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.7"/><line x1="3" y1="10.5" x2="21" y2="10.5" stroke="currentColor" stroke-width="1.7"/><line x1="7" y1="15" x2="11" y2="15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        {{ __("custom.Subscription") }}
+      </a>
+
       <a href="{{ route("profile.index") }}" class="nav-item {{ request()->is('profile*') ? "active" : "" }} flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium">
         <span class="dot w-1.5 h-1.5 rounded-full bg-transparent"></span>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -80,7 +117,7 @@
  
       <div class="shrink-0 bg-teal-950 hover:bg-[--ink] rounded-lg">
       <!-- Logout -->
-<form action="{{ route('admin.logout') }}" method="POST" class="mt-8">
+<form action="{{ route('logout') }}" method="POST" class="mt-8">
     @csrf
 
     <button

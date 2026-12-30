@@ -84,7 +84,7 @@
 
                                     <span class="rounded-full bg-slate-100 px-3 py-1
                                                  text-xs font-medium text-slate-600">
-                                 {{ $medication->addedBy->name }}
+                                 {{ $medication->isShared() ? __('custom.Shared by admin') : ($medication->addedBy->name ?? '—') }}
                                     </span>
 
                                 </td>
@@ -98,7 +98,8 @@
                                     <div class="flex justify-end gap-2">
 
                                     
-                                        {{-- Edit --}}
+                                        {{-- Edit (shared medications belong to the admin) --}}
+                                        @if (! $medication->isShared())
                                         <a href="{{ route('medications.edit', $medication) }}"
                                            title="Edit"
                                            class="inline-flex h-9 w-9 items-center
@@ -133,6 +134,7 @@
                                             </svg>
 
                                         </a>
+                                        @endif
 
 
                                         {{-- Delete --}}

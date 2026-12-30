@@ -607,33 +607,6 @@ function addItem(data = {}) {
 
                 </div>
 
-                <div>
-
-                    <label class="mb-2 block text-sm
-                                   font-semibold text-slate-700">
-
-                        {{ __("custom.Prescribed Quantity") }}
-
-                        <span class="text-red-500">*</span>
-
-                    </label>
-
-                    <input
-                        type="number"
-                        step="0.01"
-                        min="0.01"
-                        name="items[${index}][prescribed_quantity]"
-                        value="${data.prescribed_quantity ?? ''}"
-                        required
-                        placeholder="{{ __("custom.Enter quantity") }}"
-                        class="w-full rounded-lg border border-slate-300
-                               bg-white px-4 py-3 text-sm
-                               text-slate-900 outline-none
-                               placeholder:text-slate-400
-                               focus:border-indigo-500
-                               focus:ring-4 focus:ring-indigo-100">
-
-                </div>
 
             </div>
 

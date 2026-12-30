@@ -115,6 +115,13 @@ $msg = $this->checkUsersPerTenant($data["tenant_id"]);
             return redirect()->back()->with("error" , __("custom.This item isn't exist"));
         }
 
+        if($user->id === auth("web")->id())
+        {
+            return response()->json([
+                'message' => __("custom.You cannot delete your own account")
+            ], 422);
+        }
+
         $user->delete();
 
         return response()->json([

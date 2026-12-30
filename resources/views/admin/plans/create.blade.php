@@ -261,6 +261,32 @@
                         </div>
 
 
+                        {{-- Monthly messages --}}
+                        <div>
+                            <label for="monthly_messages"
+                                   class="mb-2 block text-sm font-semibold text-slate-700">
+                                {{ __("custom.Monthly WhatsApp messages") }}
+                            </label>
+
+                            <input
+                                type="number"
+                                min="0"
+                                id="monthly_messages"
+                                name="monthly_messages"
+                                value="{{ old('monthly_messages') }}"
+                                placeholder="{{ __('custom.Leave empty for unlimited') }}"
+                                class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3
+                                       text-sm text-slate-900 outline-none transition
+                                       focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+                            >
+
+                            @error('monthly_messages')
+                                <p class="mt-1.5 text-sm text-red-600">
+                                    {{ $message }}
+                                </p>
+                            @enderror
+                        </div>
+
                         {{-- Allowed Customers --}}
                         <div>
                             <label for="allowed_customers"

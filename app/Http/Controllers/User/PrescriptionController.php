@@ -9,11 +9,10 @@ use App\Models\Patient;
 use App\Models\PatientTreatment;
 use App\Models\Prescription;
 use App\Models\PrescriptionItem;
-use App\Services\WhatsAppService;
+use App\Services\WhatsApp\PrescriptionNotifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Throwable;
 
 class PrescriptionController extends Controller
 {
@@ -71,7 +70,7 @@ class PrescriptionController extends Controller
             ->get();
 
         $medications = Medication::query()
-            ->where('tenant_id', $tenantId)
+            ->visibleTo($tenantId)
             ->orderBy('name')
             ->get();
 
@@ -135,8 +134,7 @@ class PrescriptionController extends Controller
     //                 'frequency' => $item['frequency'],
     //                 'duration_value' => $item['duration_value'] ?? null,
     //                 'duration_unit' => $item['duration_unit'] ?? null,
-    //                 'prescribed_quantity' => $item['prescribed_quantity'],
-    //                 'is_chronic' => $item['is_chronic'] ?? false,
+    //     //                 'is_chronic' => $item['is_chronic'] ?? false,
     //                 'refill_enabled' => $item['refill_enabled'] ?? false,
     //                 'refill_cycle_days' => $item['refill_cycle_days'] ?? null,
     //             ]);
@@ -201,7 +199,7 @@ public function store(PrescriptionRequest $request)
         ->unique();
 
     $validMedicationCount = Medication::query()
-        ->where('tenant_id', $tenantId)
+        ->visibleTo($tenantId)
         ->whereIn('id', $medicationIds)
         ->count();
 
@@ -219,7 +217,6 @@ public function store(PrescriptionRequest $request)
             'patient_id'        => $validated['patient_id'],
             'prescription_name' => $validated['prescription_name'],
             'prescription_date' => $validated['prescription_date'],
-            'status'            => 'pending',
             'created_by'        => auth('web')->id(),
         ]);
 
@@ -230,7 +227,6 @@ public function store(PrescriptionRequest $request)
                 'frequency'           => $item['frequency'],
                 'duration_value'      => $item['duration_value'] ?? null,
                 'duration_unit'       => $item['duration_unit'] ?? null,
-                'prescribed_quantity' => $item['prescribed_quantity'],
                 'is_chronic'          => $item['is_chronic'] ?? false,
                 'refill_enabled'      => $item['refill_enabled'] ?? false,
                 'refill_cycle_days'   => $item['refill_cycle_days'] ?? null,
@@ -239,50 +235,17 @@ public function store(PrescriptionRequest $request)
             /*
              * Create Patient Treatment for chronic medication.
              */
-            if ($prescriptionItem->is_chronic) {
-                $this->createPatientTreatment($prescription, $prescriptionItem);
-            }
+            $this->syncPatientTreatment($prescription, $prescriptionItem);
         }
 
         return $prescription;
     });
 
     /*
-     * Send WhatsApp message from the pharmacy's own number.
-     * فشل الإرسال ما يلغيش الروشتة اللي اتحفظت.
+     * Queue the dosage message for the patient's WhatsApp (sent from the pharmacy's own linked number).
+     * A WhatsApp problem never cancels the saved prescription, it only shows a warning.
      */
-    $whatsappWarning = null;
-
-    if (empty($tenant->whatsapp_access_token) || empty($tenant->whatsapp_phone_number_id)) {
-        $whatsappWarning = 'الصيدلية غير مربوطة بواتساب، لم يتم إرسال الرسالة';
-    } elseif (empty($patient->phone)) { // عدّل اسم عمود رقم المريض
-        $whatsappWarning = 'لا يوجد رقم هاتف للمريض، لم يتم إرسال الرسالة';
-    } else {
-        try {
-            $medicines = $prescription->items()
-                ->with('medication')
-                ->get()
-                ->toArray();
-
-            $result = WhatsAppService::forTenant($tenant)->sendPrescription(
-                to: $this->normalizePhone($patient->phone),
-                pharmacyName: $tenant->name,   // عدّل اسم عمود اسم الصيدلية
-                clientName: $patient->name,    // عدّل اسم عمود اسم المريض
-                medicines: $medicines
-            );
-
-            if (! isset($result['messages'][0]['id'])) {
-                Log::warning('WhatsApp prescription not sent', [
-                    'prescription_id' => $prescription->id,
-                    'response'        => $result,
-                ]);
-                $whatsappWarning = 'تم حفظ الروشتة لكن فشل إرسال رسالة الواتساب';
-            }
-        } catch (Throwable $e) {
-            report($e);
-            $whatsappWarning = 'تم حفظ الروشتة لكن فشل إرسال رسالة الواتساب';
-        }
-    }
+    $whatsappWarning = app(PrescriptionNotifier::class)->notify($prescription, $patient, $tenant);
 
     $redirect = redirect()
         ->route('prescriptions.index')
@@ -294,32 +257,6 @@ public function store(PrescriptionRequest $request)
 
     return $redirect;
 }
-
-/**
- * يحوّل الرقم للصيغة الدولية بدون + (مثال: 01064206769 => 201064206769)
- */
-private function normalizePhone(string $phone, string $defaultCountryCode = '20'): string
-{
-    $digits = preg_replace('/\D/', '', $phone);
-
-    if (str_starts_with($digits, '00')) {
-        return substr($digits, 2);
-    }
-
-    if (str_starts_with($digits, '0')) {
-        return $defaultCountryCode . substr($digits, 1);
-    }
-
-    return $digits;
-}
-
-
-
-
-
-
-
-
 
 
     /**
@@ -336,8 +273,6 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
             'patient',
             'items.medication',
             'items.patientTreatment',
-            'dispensations.createdBy',
-            'dispensations.items.medication',
         ]);
 
         return view(
@@ -370,7 +305,7 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
             ->get();
 
         $medications = Medication::query()
-            ->where('tenant_id', $tenantId)
+            ->visibleTo($tenantId)
             ->orderBy('name')
             ->get();
 
@@ -425,7 +360,7 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
             ->unique();
 
         $validMedicationCount = Medication::query()
-            ->where('tenant_id', $tenantId)
+            ->visibleTo($tenantId)
             ->whereIn('id', $medicationIds)
             ->count();
 
@@ -482,6 +417,8 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
                     //     $existingItem->id
                     // )->delete();
 
+                    PatientTreatment::where('prescription_item_id', $existingItem->id)->delete();
+
                     $existingItem->delete();
                 }
             }
@@ -507,8 +444,6 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
                             $item['duration_value'] ?? null,
                         'duration_unit' =>
                             $item['duration_unit'] ?? null,
-                        'prescribed_quantity' =>
-                            $item['prescribed_quantity'],
                         'is_chronic' =>
                             $item['is_chronic'] ?? false,
                         'refill_enabled' =>
@@ -530,8 +465,6 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
                             $item['duration_value'] ?? null,
                         'duration_unit' =>
                             $item['duration_unit'] ?? null,
-                        'prescribed_quantity' =>
-                            $item['prescribed_quantity'],
                         'is_chronic' =>
                             $item['is_chronic'] ?? false,
                         'refill_enabled' =>
@@ -542,65 +475,10 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
                 }
 
                 /*
-                 * Synchronize Patient Treatment.
+                 * Keep the chronic-medication follow-up (and its WhatsApp reminders) in step with the item.
                  */
-                // $treatment = PatientTreatment::where(
-                //     'prescription_item_id',
-                //     $prescriptionItem->id
-                // )->first();
+                $this->syncPatientTreatment($prescription->fresh(), $prescriptionItem->fresh());
 
-                // if ($prescriptionItem->is_chronic) {
-
-                //     if ($treatment) {
-
-                //         /*
-                //          * Existing chronic treatment.
-                //          */
-                //         $treatment->update([
-                //             'patient_id' =>
-                //                 $prescription->patient_id,
-
-                //             'medication_id' =>
-                //                 $prescriptionItem->medication_id,
-
-                //             'dosage' =>
-                //                 $prescriptionItem->dosage,
-
-                //             'frequency' =>
-                //                 $prescriptionItem->frequency,
-
-                //             'quantity_per_cycle' =>
-                //                 $prescriptionItem->prescribed_quantity,
-
-                //             'cycle_days' =>
-                //                 $prescriptionItem->refill_cycle_days ?? 30,
-
-                //             'refill_enabled' =>
-                //                 $prescriptionItem->refill_enabled,
-                //         ]);
-
-                //     } else {
-
-                //         /*
-                //          * Medication became chronic during editing.
-                //          */
-                //         $this->createPatientTreatment(
-                //             $prescription,
-                //             $prescriptionItem
-                //         );
-                //     }
-
-                // } else {
-
-                //     /*
-                //      * Medication is no longer chronic.
-                //      *
-                //      * Remove its treatment record.
-                //      */
-                //     if ($treatment) {
-                //         $treatment->delete();
-                //     }
-                // }
             }
         });
 
@@ -634,6 +512,8 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
 
         DB::transaction(function () use ($prescription) {
 
+            PatientTreatment::whereIn('prescription_item_id', $prescription->items()->pluck('id'))->delete();
+
             /*
              * Remove patient treatments belonging to this prescription.
              */
@@ -661,52 +541,65 @@ private function normalizePhone(string $phone, string $defaultCountryCode = '20'
     }
 
 
-     private function createPatientTreatment(
-        Prescription $prescription,
-        PrescriptionItem $prescriptionItem
-    ): PatientTreatment {
+    /**
+     * Creates, updates or removes the follow-up record of a prescription item.
+     * - not chronic: no follow-up (an existing one is removed, so no reminder is sent)
+     * - chronic: cycle = chosen days, otherwise the treatment duration, otherwise 30 days;
+     *   the first refill date counts from the prescription date. A treatment already renewed by the pharmacy
+     *   keeps its own refill date, only the cycle/settings change.
+     */
+    private function syncPatientTreatment(Prescription $prescription, PrescriptionItem $item): void
+    {
+        if (! $item->is_chronic) {
+            PatientTreatment::where('prescription_item_id', $item->id)->delete();
 
-        $cycleDays =
-            $prescriptionItem->refill_cycle_days ?? 30;
+            return;
+        }
 
-        return PatientTreatment::create([
-            'tenant_id' =>
-                $prescription->tenant_id,
+        $cycleDays = $this->cycleDays($item);
+        $treatment = PatientTreatment::firstOrNew(['prescription_item_id' => $item->id]);
 
-            'patient_id' =>
-                $prescription->patient_id,
+        $attributes = [
+            'tenant_id' => $prescription->tenant_id,
+            'patient_id' => $prescription->patient_id,
+            'medication_id' => $item->medication_id,
+            'dosage' => $item->dosage,
+            'frequency' => $item->frequency,
+            'cycle_days' => $cycleDays,
+            'refill_enabled' => (bool) $item->refill_enabled,
+            'reminder_enabled' => true,
+        ];
 
-            'medication_id' =>
-                $prescriptionItem->medication_id,
+        if (! $treatment->exists || ! $treatment->last_dispensed_at) {
+            $nextRefill = Carbon::parse($prescription->prescription_date)->startOfDay()->addDays($cycleDays)->toDateString();
 
-            'prescription_item_id' =>
-                $prescriptionItem->id,
+            // A new refill date means a new reminder.
+            if ($treatment->exists && $treatment->next_refill_date != $nextRefill) {
+                $attributes['last_reminded_for'] = null;
+            }
 
-            'dosage' =>
-                $prescriptionItem->dosage,
+            $attributes['next_refill_date'] = $nextRefill;
+        }
 
-            'frequency' =>
-                $prescriptionItem->frequency,
+        $treatment->fill($attributes)->save();
+    }
 
-            'quantity_per_cycle' =>
-                $prescriptionItem->prescribed_quantity,
+    private function cycleDays(PrescriptionItem $item): int
+    {
+        if ($item->refill_cycle_days) {
+            return (int) $item->refill_cycle_days;
+        }
 
-            'cycle_days' =>
-                $cycleDays,
+        if ($item->duration_value) {
+            $perUnit = match ($item->duration_unit) {
+                'weeks' => 7,
+                'months' => 30,
+                default => 1,
+            };
 
-            'last_dispensed_at' =>
-                null,
+            return max(1, (int) $item->duration_value * $perUnit);
+        }
 
-            'next_refill_date' =>
-                now()
-                    ->addDays((int)$cycleDays)
-                    ->toDateString(),
-
-            'refill_enabled' =>
-                $prescriptionItem->refill_enabled,
-
-            'reminder_enabled' =>
-                true,
-        ]);
+        return 30;
     }
 }

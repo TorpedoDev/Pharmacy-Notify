@@ -22,10 +22,6 @@
                     {{ __("custom.Items") }}
                 </th>
 
-                <th class="px-6 py-4 font-semibold">
-                    {{ __("custom.Status") }}
-                </th>
-
                 <th class="px-6 py-4 text-right font-semibold">
                     {{ __("custom.Actions") }}
                 </th>
@@ -86,34 +82,7 @@
 
                     </td>
 
-                    <td class="whitespace-nowrap px-6 py-4">
-
-                        @php
-                            $statusClasses = [
-                                'pending' =>
-                                    'bg-amber-100 text-amber-700',
-
-                                'partially_dispensed' =>
-                                    'bg-blue-100 text-blue-700',
-
-                                'fully_dispensed' =>
-                                    'bg-emerald-100 text-emerald-700',
-
-                                'cancelled' =>
-                                    'bg-red-100 text-red-700',
-                            ];
-                        @endphp
-
-                        <span class="inline-flex rounded-full px-3 py-1
-                                     text-xs font-semibold
-                                     {{ $statusClasses[$prescription->status] ?? 'bg-slate-100 text-slate-700' }}">
-
-                            {{ __("custom." . ucfirst(str_replace('_', ' ', $prescription->status))) }}
-
-                        </span>
-
-                    </td>
-
+                    
                     <td class="whitespace-nowrap px-6 py-4">
 
                         <div class="flex items-center justify-end gap-2">
@@ -173,32 +142,7 @@
 
                             </a>
 
-                            @if($prescription->status !== 'fully_dispensed'
-                                && $prescription->status !== 'cancelled')
-
-                                <a href="{{ route('dispensations.create', ['prescription' => $prescription->id]) }}"
-                                   class="rounded-lg p-2 text-slate-500 transition
-                                          hover:bg-emerald-50 hover:text-emerald-600"
-                                   title="{{ __("custom.Dispense") }}">
-
-                                    <svg class="h-5 w-5" fill="none"
-                                         stroke="currentColor"
-                                         viewBox="0 0 24 24">
-
-                                        <path stroke-linecap="round"
-                                              stroke-linejoin="round"
-                                              stroke-width="2"
-                                              d="M20 7l-8-4-8 4m16 0
-                                                 l-8 4m8-4v10l-8 4
-                                                 m0-10L4 7m8 4v10M4
-                                                 7v10l8 4"/>
-
-                                    </svg>
-
-                                </a>
-
-                            @endif
-
+                            
                             <button
                                 type="button"
                                 class="delete-btn rounded-lg p-2

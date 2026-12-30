@@ -38,6 +38,25 @@ class ProfileController extends Controller
         return redirect()->back()->with("success" , __("custom.Account Information Updated Successfully"));
     }
 
+    public function updateReminders(Request $request)
+    {
+        $validated = $request->validate([
+            'refill_reminder_days_before' => ['required', 'integer', 'min:1', 'max:30'],
+        ], [
+            'refill_reminder_days_before.required' => __('custom.Please enter the number of days'),
+            'refill_reminder_days_before.integer' => __('custom.Please enter the number of days'),
+            'refill_reminder_days_before.min' => __('custom.Reminder days must be between 1 and 30'),
+            'refill_reminder_days_before.max' => __('custom.Reminder days must be between 1 and 30'),
+        ]);
+
+        auth('web')->user()->tenant->update([
+            'refill_reminder_enabled' => $request->boolean('refill_reminder_enabled'),
+            'refill_reminder_days_before' => $validated['refill_reminder_days_before'],
+        ]);
+
+        return redirect()->back()->with('success', __('custom.Reminder settings saved'));
+    }
+
     public function changePassword(Request $request)
     {
         $user = auth('web')->user();

@@ -155,6 +155,13 @@
 
                                     <div class="flex justify-end gap-2">
 
+                                        {{-- Messages --}}
+                                        <a href="{{ route('admin.tenants.messages', $tenant) }}"
+                                           title="{{ __('custom.Message balance') }}"
+                                           class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600">
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H9l-5 4V5z"/></svg>
+                                        </a>
+
                                         {{-- Edit --}}
                                         <a href="{{ route('admin.tenants.edit', $tenant) }}"
                                            title="Edit"

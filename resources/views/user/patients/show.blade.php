@@ -296,11 +296,6 @@
                                     {{ __('custom.Date') }}
                                 </th>
 
-                                <th class="px-6 py-3 text-start text-xs font-semibold
-                                           uppercase tracking-wide text-slate-500">
-                                    {{ __('custom.Status') }}
-                                </th>
-
                                 <th class="px-6 py-3 text-end text-xs font-semibold
                                            uppercase tracking-wide text-slate-500">
                                     {{ __('custom.Actions') }}
@@ -344,58 +339,6 @@
                                     </td>
 
 
-                                    {{-- Status --}}
-                                    <td class="whitespace-nowrap px-6 py-4">
-
-                                        @if($prescription->status === 'active')
-
-                                            <span class="inline-flex items-center gap-1.5 rounded-full
-                                                         bg-emerald-50 px-3 py-1 text-xs font-semibold
-                                                         text-emerald-700">
-
-                                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-
-                                                {{ __('custom.Active') }}
-
-                                            </span>
-
-                                        @elseif($prescription->status === 'completed')
-
-                                            <span class="inline-flex items-center gap-1.5 rounded-full
-                                                         bg-blue-50 px-3 py-1 text-xs font-semibold
-                                                         text-blue-700">
-
-                                                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-
-                                                {{ __('custom.Completed') }}
-
-                                            </span>
-
-                                        @elseif($prescription->status === 'cancelled')
-
-                                            <span class="inline-flex items-center gap-1.5 rounded-full
-                                                         bg-red-50 px-3 py-1 text-xs font-semibold
-                                                         text-red-700">
-
-                                                <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
-
-                                                {{ __('custom.Cancelled') }}
-
-                                            </span>
-
-                                        @else
-
-                                            <span class="inline-flex items-center rounded-full
-                                                         bg-slate-100 px-3 py-1 text-xs font-semibold
-                                                         text-slate-700">
-
-                                                {{ $prescription->status ?? __('custom.N/A') }}
-
-                                            </span>
-
-                                        @endif
-
-                                    </td>
 
 
                                     {{-- Actions --}}
@@ -524,46 +467,10 @@
                 </div>
 
 
-                {{-- Active --}}
-                <div class="flex items-center justify-between">
-
-                    <span class="text-sm text-slate-500">
-                        {{ __('custom.Active') }}
-                    </span>
-
-                    <span class="text-sm font-semibold text-emerald-600">
-                        {{ $patient->prescriptions->where('status', 'active')->count() }}
-                    </span>
-
-                </div>
 
 
-                {{-- Completed --}}
-                <div class="flex items-center justify-between">
-
-                    <span class="text-sm text-slate-500">
-                        {{ __('custom.Completed') }}
-                    </span>
-
-                    <span class="text-sm font-semibold text-blue-600">
-                        {{ $patient->prescriptions->where('status', 'completed')->count() }}
-                    </span>
-
-                </div>
 
 
-                {{-- Cancelled --}}
-                <div class="flex items-center justify-between">
-
-                    <span class="text-sm text-slate-500">
-                        {{ __('custom.Cancelled') }}
-                    </span>
-
-                    <span class="text-sm font-semibold text-red-600">
-                        {{ $patient->prescriptions->where('status', 'cancelled')->count() }}
-                    </span>
-
-                </div>
 
             </div>
 

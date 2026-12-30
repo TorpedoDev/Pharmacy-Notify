@@ -501,6 +501,45 @@
                 </form>
 
 
+
+                <hr>
+                <div class="border-b border-[#E6E0CF] px-6 py-5">
+                    <h2 class="font-semibold text-slate-900">{{ __("custom.Medication reminders") }}</h2>
+                    <p class="mt-1 text-sm text-slate-500">{{ __("custom.Control the WhatsApp reminder sent to patients before a chronic medication runs out.") }}</p>
+                </div>
+
+                <form action="{{ route('profile.reminders') }}" method="POST" class="p-6">
+                    @csrf
+                    @method('PUT')
+
+                    @php $tenant = auth('web')->user()->tenant; @endphp
+
+                    <label class="flex items-center gap-3 text-sm font-medium text-slate-700">
+                        <input type="checkbox" name="refill_reminder_enabled" value="1" class="h-4 w-4 rounded border-slate-300"
+                               {{ old('refill_reminder_enabled', $tenant->refill_reminder_enabled) ? 'checked' : '' }}>
+                        {{ __("custom.Send refill reminders to patients") }}
+                    </label>
+
+                    <div class="mt-5 max-w-xs">
+                        <label for="refill_reminder_days_before" class="mb-2 block text-sm font-medium text-slate-700">
+                            {{ __("custom.Send the reminder this many days before the medication runs out") }}
+                        </label>
+                        <input type="number" min="1" max="30" id="refill_reminder_days_before" name="refill_reminder_days_before"
+                               value="{{ old('refill_reminder_days_before', $tenant->refill_reminder_days_before) }}"
+                               class="w-full rounded-xl border border-[#D8D1BD] bg-[#FDFCF8] px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[var(--teal)] focus:ring-4 focus:ring-[var(--teal)]/10">
+                        @error("refill_reminder_days_before")
+                            <span class="text-red-600">{{ $message }}</span>
+                        @enderror
+                        <p class="mt-2 text-xs text-slate-500">{{ __("custom.Reminders go out once a day at 10:00 and only to patients with a WhatsApp number.") }}</p>
+                    </div>
+
+                    <div class="mt-6 flex justify-end">
+                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[var(--teal)] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:brightness-110">
+                            {{ __("custom.Save Changes") }}
+                        </button>
+                    </div>
+                </form>
+
                 {{-- password form here --}}
 
 

@@ -242,4 +242,31 @@ return [
         'copyright' => 'All rights reserved.',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Pharmacy signup form (free trial)
+    |--------------------------------------------------------------------------
+    */
+
+    'signup' => [
+        'trial_note' => 'Start with a :days-day free trial. Nothing to pay now, you only pay after the trial ends.',
+        'free_days' => ':days days free trial',
+        'then' => 'then',
+        'choose_plan' => 'Choose your plan',
+        'no_plans' => 'Plans are not available right now, please check back soon.',
+        'pharmacy_name' => 'Pharmacy name',
+        'manager_name' => 'Purchasing manager name',
+        'phone' => 'Phone number',
+        'governorate' => 'Governorate',
+        'choose_governorate' => 'Select governorate',
+        'area' => 'Area',
+        'logo' => 'Pharmacy photo',
+        'logo_hint' => 'Optional. JPG or PNG, up to 2 MB.',
+        'email' => 'Email',
+        'password' => 'Password',
+        'button' => 'Start my :days-day free trial',
+        'have_account' => 'Already registered?',
+        'login' => 'Log in',
+    ],
+
 ];

@@ -3295,7 +3295,8 @@
                         <div class="mt-8 flex items-end gap-2">
 
                             <span class="text-5xl font-black">
-                                ${{ $plan->price }}
+                                {{ number_format($plan->price, 0) }}
+                                <span class="text-lg">{{ __('custom.currency') }}</span>
                             </span>
 
                             <span class="mb-2 text-sm opacity-70">
@@ -3380,16 +3381,21 @@
 
                                     <span class="text-sm">
                                         {{ __("custom.Serve") }} {{ $plan->allowed_customers }} {{ __("custom.Patient") }}
+                                        · {{ $plan->monthly_messages === null ? __('custom.Unlimited') : number_format($plan->monthly_messages) }} {{ __('custom.WhatsApp messages / month') }}
                                     </span>
 
                                 </li>
 
                         </ul>
 
+                        <p class="mt-8 text-center text-xs font-black opacity-80">
+                            {{ __('landing.signup.free_days', ['days' => config('billing.trial_days')]) }}
+                        </p>
+
                         <a
-                            href="#register"
+                            href="{{ route('index', ['plan' => $plan->id]) }}#register"
                             class="
-                                mt-8 block rounded-2xl px-5 py-4 text-center text-sm font-black transition
+                                mt-3 block rounded-2xl px-5 py-4 text-center text-sm font-black transition
                                 {{ $plan->is_popular
                                     ? 'bg-white text-teal-900 hover:bg-teal-50'
                                     : 'bg-teal-800 text-white hover:bg-teal-900'
@@ -3443,101 +3449,157 @@
                 <form
                     action="{{ route('pharmacy.store') }}"
                     method="POST"
+                    enctype="multipart/form-data"
                     class="rounded-[2rem] bg-white p-8 shadow-2xl shadow-teal-900/10"
                 >
 
                     @csrf
 
+                    @php
+                        $input = 'w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-4 focus:ring-teal-700/10';
+                        $label = 'mb-2 block text-sm font-black text-teal-950';
+                        $selectedPlan = old('plan_id', request('plan'));
+                    @endphp
+
                     <div class="grid gap-5">
 
+                        {{-- Free trial note --}}
+                        <div class="rounded-2xl bg-teal-50 px-4 py-3 text-sm font-bold text-teal-900">
+                            {{ __('landing.signup.trial_note', ['days' => config('billing.trial_days')]) }}
+                        </div>
+
+                        @if ($errors->any())
+                            <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3">
+                                <ul class="list-disc ps-5 text-sm text-red-700">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+
+                        {{-- Plan --}}
                         <div>
-                            <label class="mb-2 block text-sm font-black text-teal-950">
-                                Pharmacy Name
-                            </label>
+                            <span class="{{ $label }}">{{ __('landing.signup.choose_plan') }}</span>
 
-                            <input
-                                type="text"
-                                name="pharmacy_name"
-                                value="{{ old('pharmacy_name') }}"
-                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition focus:border-teal-700 focus:bg-white focus:ring-4 focus:ring-teal-700/10"
-                            >
+                            @if ($plans->isEmpty())
+                                <p class="text-sm text-slate-500">{{ __('landing.signup.no_plans') }}</p>
+                            @else
+                                <div class="grid gap-3 sm:grid-cols-{{ min($plans->count(), 3) }}">
+                                    @foreach ($plans as $plan)
+                                        <label class="cursor-pointer">
+                                            <input
+                                                type="radio"
+                                                name="plan_id"
+                                                value="{{ $plan->id }}"
+                                                class="peer sr-only"
+                                                @checked($selectedPlan == $plan->id)
+                                            >
+                                            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center transition peer-checked:border-teal-700 peer-checked:bg-teal-50 peer-checked:ring-2 peer-checked:ring-teal-700/30">
+                                                <p class="text-sm font-black text-teal-950">{{ $plan->name }}</p>
+                                                <p class="text-xs text-slate-500">
+                                                    {{ __('landing.signup.then') }}
+                                                    {{ number_format($plan->price, 0) }} {{ __('custom.currency') }}
+                                                    / {{ rtrim(rtrim(number_format($plan->period_value, 2), '0'), '.') }} {{ __('custom.' . $plan->period_type->name) }}
+                                                </p>
+                                            </div>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
 
-                            @error('pharmacy_name')
-                                <p class="mt-1 text-sm text-red-600">
-                                    {{ $message }}
-                                </p>
-                            @enderror
+
+                        {{-- Pharmacy name --}}
+                        <div>
+                            <label class="{{ $label }}">{{ __('landing.signup.pharmacy_name') }}</label>
+                            <input type="text" name="pharmacy_name" value="{{ old('pharmacy_name') }}" class="{{ $input }}">
+                            <x-field-error name="pharmacy_name" />
                         </div>
 
 
                         <div class="grid gap-5 sm:grid-cols-2">
 
+                            {{-- Purchasing manager --}}
                             <div>
-                                <label class="mb-2 block text-sm font-black text-teal-950">
-                                    Owner Name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="owner_name"
-                                    value="{{ old('owner_name') }}"
-                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-teal-700 focus:bg-white focus:ring-4 focus:ring-teal-700/10"
-                                >
+                                <label class="{{ $label }}">{{ __('landing.signup.manager_name') }}</label>
+                                <input type="text" name="purchasing_manager_name" value="{{ old('purchasing_manager_name') }}" class="{{ $input }}">
+                                <x-field-error name="purchasing_manager_name" />
                             </div>
 
+                            {{-- Phone --}}
                             <div>
-                                <label class="mb-2 block text-sm font-black text-teal-950">
-                                    Phone
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="phone"
-                                    value="{{ old('phone') }}"
-                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-teal-700 focus:bg-white focus:ring-4 focus:ring-teal-700/10"
-                                >
+                                <label class="{{ $label }}">{{ __('landing.signup.phone') }}</label>
+                                <input type="tel" name="phone" value="{{ old('phone') }}" dir="ltr" placeholder="01xxxxxxxxx" class="{{ $input }}">
+                                <x-field-error name="phone" />
                             </div>
 
                         </div>
 
+
+                        <div class="grid gap-5 sm:grid-cols-2">
+
+                            {{-- Governorate --}}
+                            <div>
+                                <label class="{{ $label }}">{{ __('landing.signup.governorate') }}</label>
+                                <select name="governorate" class="{{ $input }}">
+                                    <option value="">{{ __('landing.signup.choose_governorate') }}</option>
+                                    @foreach (\App\Support\Governorates::options() as $key => $name)
+                                        <option value="{{ $key }}" @selected(old('governorate') === $key)>{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                                <x-field-error name="governorate" />
+                            </div>
+
+                            {{-- Area --}}
+                            <div>
+                                <label class="{{ $label }}">{{ __('landing.signup.area') }}</label>
+                                <input type="text" name="area" value="{{ old('area') }}" class="{{ $input }}">
+                                <x-field-error name="area" />
+                            </div>
+
+                        </div>
+
+
+                        {{-- Pharmacy photo --}}
+                        <div>
+                            <label class="{{ $label }}">{{ __('landing.signup.logo') }}</label>
+                            <input
+                                type="file"
+                                name="logo"
+                                accept="image/png,image/jpeg,image/webp"
+                                class="{{ $input }} file:me-3 file:rounded-lg file:border-0 file:bg-teal-100 file:px-3 file:py-1.5 file:text-sm file:font-bold file:text-teal-900"
+                            >
+                            <p class="mt-1 text-xs text-slate-500">{{ __('landing.signup.logo_hint') }}</p>
+                            <x-field-error name="logo" />
+                        </div>
+
+
+                        {{-- Login details --}}
+                        <div>
+                            <label class="{{ $label }}">{{ __('landing.signup.email') }}</label>
+                            <input type="email" name="email" value="{{ old('email') }}" dir="ltr" class="{{ $input }}">
+                            <x-field-error name="email" />
+                        </div>
 
                         <div>
-                            <label class="mb-2 block text-sm font-black text-teal-950">
-                                Email
-                            </label>
-
-                            <input
-                                type="email"
-                                name="email"
-                                value="{{ old('email') }}"
-                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-teal-700 focus:bg-white focus:ring-4 focus:ring-teal-700/10"
-                            >
-                        </div>
-
-
-                          <div>
-                            <label class="mb-2 block text-sm font-black text-teal-950">
-                                Password
-                            </label>
-
-                            <input
-                                type="password"
-                                name="password"
-                                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-teal-700 focus:bg-white focus:ring-4 focus:ring-teal-700/10"
-                            >
+                            <label class="{{ $label }}">{{ __('landing.signup.password') }}</label>
+                            <input type="password" name="password" dir="ltr" autocomplete="new-password" class="{{ $input }}">
+                            <x-field-error name="password" />
                         </div>
 
                         <button
                             type="submit"
                             class="mt-2 rounded-xl bg-teal-800 px-6 py-4 text-sm font-black text-white shadow-xl shadow-teal-900/20 transition hover:bg-teal-900"
                         >
-                            {{ __('landing.cta.button') }}
+                            {{ __('landing.signup.button', ['days' => config('billing.trial_days')]) }}
                         </button>
 
-
-                        {{-- <button type="button" onclick="connectWhatsApp()">
-  Connect WhatsApp
-</button> --}}
+                        <p class="text-center text-sm text-slate-500">
+                            {{ __('landing.signup.have_account') }}
+                            <a href="{{ route('login') }}" class="font-black text-teal-800 hover:underline">{{ __('landing.signup.login') }}</a>
+                        </p>
 
                     </div>
 

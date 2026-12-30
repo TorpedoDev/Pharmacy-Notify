@@ -1,0 +1,20 @@
+{
+  "name": "pharmacy-whatsapp-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small WhatsApp gateway (Baileys) used by the Laravel app: one WhatsApp session per pharmacy.",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.0",
+    "pino": "^9.0.0",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -14,7 +14,7 @@ class MedicationController extends Controller
      */
     public function index(Request $request)
     {
-        $medications = Medication::query()->where("tenant_id" , auth("web")->user()->tenant_id)->when($request->filled('search'), function ($query) use ($request) {
+        $medications = Medication::query()->visibleTo(auth("web")->user()->tenant_id)->when($request->filled('search'), function ($query) use ($request) {
             $query->where('name', 'like', '%' . $request->search . '%');
         })->latest()
         ->paginate(10)

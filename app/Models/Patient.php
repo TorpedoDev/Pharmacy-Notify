@@ -22,9 +22,4 @@ class Patient extends Model
     {
         return $this->hasMany(Prescription::class);
     }
-
-     public function dispensations()
-    {
-        return $this->hasMany(Dispensation::class);
-    }
 }

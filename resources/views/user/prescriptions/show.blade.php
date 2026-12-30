@@ -188,62 +188,6 @@
                     </div>
 
 
-                    {{-- Status --}}
-                    <div>
-
-                        <p class="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
-                            {{ __('custom.Status') }}
-                        </p>
-
-                        @if($prescription->status === 'active')
-
-                            <span class="inline-flex items-center gap-1.5 rounded-full
-                                         bg-emerald-50 px-3 py-1 text-xs font-semibold
-                                         text-emerald-700">
-
-                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-
-                                {{ __('custom.Active') }}
-
-                            </span>
-
-                        @elseif($prescription->status === 'completed')
-
-                            <span class="inline-flex items-center gap-1.5 rounded-full
-                                         bg-blue-50 px-3 py-1 text-xs font-semibold
-                                         text-blue-700">
-
-                                <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-
-                                {{ __('custom.Completed') }}
-
-                            </span>
-
-                        @elseif($prescription->status === 'cancelled')
-
-                            <span class="inline-flex items-center gap-1.5 rounded-full
-                                         bg-red-50 px-3 py-1 text-xs font-semibold
-                                         text-red-700">
-
-                                <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
-
-                                {{ __('custom.Cancelled') }}
-
-                            </span>
-
-                        @else
-
-                            <span class="inline-flex items-center rounded-full
-                                         bg-slate-100 px-3 py-1 text-xs font-semibold
-                                         text-slate-700">
-
-                                {{ $prescription->status ?? __('custom.N/A') }}
-
-                            </span>
-
-                        @endif
-
-                    </div>
 
 
                     {{-- Created By --}}
@@ -340,10 +284,6 @@
                                     </th>
 
                                     <th class="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wide text-slate-500">
-                                        {{ __('custom.Quantity') }}
-                                    </th>
-
-                                    <th class="px-6 py-3 text-start text-xs font-semibold uppercase tracking-wide text-slate-500">
                                         {{ __('custom.Dosage') }}
                                     </th>
 
@@ -367,10 +307,6 @@
                                                 {{ $item->medication?->name ?? $item->medication_name ?? __('custom.N/A') }}
                                             </div>
 
-                                        </td>
-
-                                        <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-700">
-                                            {{ $item->quantity ?? __('custom.N/A') }}
                                         </td>
 
                                         <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-700">
@@ -511,18 +447,6 @@
                     </div>
 
 
-                    {{-- Dispensations --}}
-                    <div class="flex items-center justify-between">
-
-                        <span class="text-sm text-slate-500">
-                            {{ __('custom.Dispensations') }}
-                        </span>
-
-                        <span class="text-sm font-semibold text-slate-900">
-                            {{ $prescription->dispensations->count() }}
-                        </span>
-
-                    </div>
 
 
                     {{-- Date --}}
@@ -539,18 +463,6 @@
                     </div>
 
 
-                    {{-- Status --}}
-                    <div class="flex items-center justify-between">
-
-                        <span class="text-sm text-slate-500">
-                            {{ __('custom.Status') }}
-                        </span>
-
-                        <span class="text-sm font-semibold text-slate-900">
-                            {{ ucfirst($prescription->status ?? __('custom.N/A')) }}
-                        </span>
-
-                    </div>
 
                 </div>
 
